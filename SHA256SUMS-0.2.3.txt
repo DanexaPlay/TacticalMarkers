@@ -1,0 +1,3 @@
+b97c272346c173b1b2b37a421e75c9bd947f2f932a60be1db205cb06acba85a3  TacticalMarkers-0.2.3.jar
+d168cf675a907fc52d0762217192b94c8f87a2646301656d98723c2fdb4aeed7  config-example-0.2.3.yml
+5b42d5ce600fd484c560abb3fe7e0775ea80a5d5f3796fb814193cc78e8a4d2c  TacticalMarkers-ResourcePack-0.2.2.zip

@@ -2,13 +2,22 @@
 
 **Team-based tactical pings for Minecraft, without client-side mods.**
 
-TacticalMarkers brings shooter-style world markers to a Paper server. Point at a block or entity, share its location with your team, and see the distance to the target — even behind obstacles on Java Edition. Inspired by the convenience of ping-wheel systems; uses its own original icons and server-side implementation.
+TacticalMarkers brings shooter-style world markers to a Minecraft server. Point at a block or entity, share its location with your team, and see the distance to the target — even behind obstacles on Java Edition. Inspired by the convenience of ping-wheel systems; uses its own original icons and server-side implementation.
 
-[Русская документация](README.md) · [Download v0.2.2](https://github.com/DanexaPlay/TacticalMarkers/releases/latest) · [Resource pack](https://raw.githubusercontent.com/DanexaPlay/TacticalMarkers/main/TacticalMarkers-ResourcePack-0.2.2.zip) · [Report an issue](https://github.com/DanexaPlay/TacticalMarkers/issues)
+[Русская документация](README.md) · [Download v0.2.3](https://github.com/DanexaPlay/TacticalMarkers/releases/latest) · [Resource pack](https://raw.githubusercontent.com/DanexaPlay/TacticalMarkers/main/TacticalMarkers-ResourcePack-0.2.2.zip) · [Report an issue](https://github.com/DanexaPlay/TacticalMarkers/issues)
 
-![Version](https://img.shields.io/badge/version-0.2.2-2ea44f) ![Paper API](https://img.shields.io/badge/Paper_API-1.21-blue) ![Java](https://img.shields.io/badge/Java-21%2B-orange) ![Client mods](https://img.shields.io/badge/client_mods-not_required-brightgreen)
+![Version](https://img.shields.io/badge/version-0.2.3-2ea44f) ![Server API](https://img.shields.io/badge/Paper%20%2F%20Spigot_API-1.21-blue) ![Java](https://img.shields.io/badge/Java-21%2B-orange) ![Client mods](https://img.shields.io/badge/client_mods-not_required-brightgreen)
 
-> **Current release: 0.2.2.** One universal JAR targeting Paper-compatible servers from Minecraft 1.21, tested on Paper and Purpur. Java Edition is the primary target; Bedrock support through Geyser is experimental. In-game menus and messages are currently in Russian; command syntax is language-independent.
+> **Current release: 0.2.3.** One universal JAR targeting Paper, Purpur and Spigot from Minecraft 1.21. Java Edition is the primary target; Bedrock support through Geyser is experimental. In-game menus and messages are currently in Russian; command syntax is language-independent.
+
+### What's new in 0.2.3
+
+- Spigot compatibility without extra libraries or client mods.
+- Paper/Purpur: original icons for players who loaded the pack, vanilla symbols for players who decline or cannot load it.
+- `resource-pack.enabled` disables pack requests and switches existing and new labels to vanilla symbols without a restart.
+- Spigot and Bedrock use vanilla symbols. Spigot never requests this pack.
+- Config schema 3 migrates to schema 4 with a backup and preserves existing settings.
+
 
 ## Features
 
@@ -26,20 +35,21 @@ TacticalMarkers brings shooter-style world markers to a Paper server. Point at a
 
 | Server software / environment | Versions | Status |
 | --- | --- | --- |
-| Paper | 1.21, build 130 | Tested: v0.2.2 startup and protocol-client integration |
-| Paper | 1.21.8, build 60 | Tested: v0.2.2 startup and protocol-client integration |
-| Purpur | 1.21, build 2284 | Tested: v0.2.2 startup and protocol-client integration |
-| Paper | 26.3, build 277 | v0.2.1 gameplay verified; v0.2.2 uses a compatible API but has not yet been tested on this build |
+| Paper | 1.21, build 130 | 0.2.3 candidate startup and core protocol tests passed |
+| Paper | 1.21.8, build 60 | 0.2.3 candidate core and resource-pack toggle tests passed |
+| Purpur | 1.21, build 2284 | 0.2.3 candidate core and resource-pack toggle tests passed |
+| Paper | 26.3, build 277 | v0.2.1 gameplay verified; v0.2.3 not tested on this build |
 | Paper | Other 1.21.x / 26.x | Targeted from 1.21; other individual versions not verified; test first |
 | Other Purpur versions, Pufferfish, Leaves and other Paper API-compatible forks | 1.21+ | Expected compatible where Paper API is retained; not individually tested |
-| Spigot / CraftBukkit | Any | Not supported: uses Paper-specific APIs |
-| Folia | Any | Not supported: uses the standard Paper scheduler |
+| Spigot | 1.21.1, build 4344 | 0.2.3 candidate core and pack-toggle tests passed; vanilla symbols |
+| Spigot / CraftBukkit | Other versions from 1.21 | Targets API 1.21; individual builds not tested |
+| Folia | Any | Not supported: uses the standard Bukkit scheduler |
 | Vanilla, Fabric, Forge, NeoForge | Any | Not supported as a standalone server plugin |
-| Velocity / BungeeCord | Any | Install on the backend Paper server, not the proxy |
-| Geyser-Spigot / Floodgate | Compatible with the chosen server | Optional; startup verified with both installed, actual Bedrock visuals unverified |
+| Velocity / BungeeCord | Any | Install on the supported backend server, not the proxy |
+| Geyser-Spigot / Floodgate | Compatible with the chosen server | Optional; real Bedrock clients and bridges not separately verified in 0.2.3 |
 | Geyser on a proxy / standalone | Compatible with the chosen server | Manual Bedrock mode available if detection fails; not tested |
 
-- **Runtime:** Java 21 or newer, subject to your server version's own Java requirements. The JAR targets Java 21 bytecode, declares Paper API 1.21 and was built against Paper API 1.21 (not 1.21.8).
+- **Runtime:** Java 21 or newer, subject to your server version's own Java requirements. The JAR targets Java 21 bytecode, declares API 1.21, builds against Paper API 1.21 and separately checks the shared code against Spigot API 1.21.
 - **Java Edition clients:** no mod loader or client mod needed. Join with a client version supported by your server. ViaVersion/ViaBackwards may assist protocol compatibility, but individual translated client combinations have not been tested.
 - **Bedrock Edition:** requires a working Geyser setup on your server/network. No separate Bedrock addon is needed for the built-in fallback. Java-style through-wall visuals are not guaranteed.
 - Server API compatibility is different from game-client and resource-pack compatibility. A successful startup does not guarantee every rendering feature works on every client.
@@ -48,11 +58,11 @@ TacticalMarkers brings shooter-style world markers to a Paper server. Point at a
 
 | File | Purpose |
 | --- | --- |
-| [TacticalMarkers-0.2.2.jar](https://raw.githubusercontent.com/DanexaPlay/TacticalMarkers/main/TacticalMarkers-0.2.2.jar) | Current server plugin |
+| [TacticalMarkers-0.2.3.jar](https://raw.githubusercontent.com/DanexaPlay/TacticalMarkers/main/TacticalMarkers-0.2.3.jar) | Current server plugin |
 | [TacticalMarkers-ResourcePack-0.2.2.zip](https://raw.githubusercontent.com/DanexaPlay/TacticalMarkers/main/TacticalMarkers-ResourcePack-0.2.2.zip) | Optional Java icons; metadata updated for 1.21+ |
-| [config-example-0.2.2.yml](config-example-0.2.2.yml) | Documented sample configuration |
+| [config-example-0.2.3.yml](config-example-0.2.3.yml) | Documented sample configuration |
 
-1. Stop your Paper server.
+1. Stop your server.
 2. Place the JAR in the server's `plugins/` directory. When upgrading, remove the old plugin JAR from that directory (keep a backup). Do not install multiple versions at once.
 3. Start the server and check the console for `TacticalMarkers enabled`.
 4. Join, look at a block and press **Shift + F** (sneak + swap hands) or run `/mark`. Open the channel menu with `/marks`.
@@ -61,9 +71,9 @@ TacticalMarkers brings shooter-style world markers to a Paper server. Point at a
 The resource pack is optional; the plugin works immediately using vanilla symbols. No server resource pack is required for basic operation.
 
 <details>
-<summary>Upgrade from 0.1.0, 0.2.0 or 0.2.1</summary>
+<summary>Upgrade from 0.1.0–0.2.2</summary>
 
-Back up the plugin JAR and `plugins/TacticalMarkers/` before updating. Config schema 3 automatically backs up and migrates older configuration files. The old default projection radius of 20 becomes 64; other custom radii are retained. The migration disables `air-fallback` to prevent false markers in the air (you can enable it again). Existing channel data and resource pack settings are retained. Upgrading from 0.2.1 does not change the configuration schema. If you use the old pack and want to support 1.21–1.21.6 clients, update the URL and SHA-1 from the resource-pack section. A restart clears temporary markers.
+Back up the plugin JAR and `plugins/TacticalMarkers/` before updating. Config schema 4 automatically migrates older files with a backup. For schema 3, only `resource-pack.enabled: true` is added; existing settings and channel data are preserved. Older configs also receive the previous migrations: the old default projection radius of 20 becomes 64, and `air-fallback` is disabled (you can re-enable it). The 0.2.2 resource pack URL and SHA-1 still work. A restart clears temporary markers.
 
 </details>
 
@@ -191,6 +201,7 @@ A lifetime change affects new markers; a zero lifetime does not make them persis
 | `swap-hand-shortcut` | true | Enable swap-hands shortcut |
 | `swap-hand-requires-sneak` | true | Require sneaking |
 | `bedrock-world-markers` | true | Show translated world markers |
+| `resource-pack.enabled` | true | Offer optional pack on Paper/Purpur; false forces vanilla symbols |
 | `bedrock-action-bar` | true | Show nearest marker guidance in Action Bar |
 
 Higher display limits, lower update intervals and longer projection radii can increase server/network load. Start with defaults; large-server performance has not been benchmarked.
@@ -201,12 +212,15 @@ The ZIP contains original font glyphs. Do not unzip it. In `plugins/TacticalMark
 
 ```yaml
 resource-pack:
+  enabled: true # 0.2.3+: false disables pack requests
   url: "https://raw.githubusercontent.com/DanexaPlay/TacticalMarkers/main/TacticalMarkers-ResourcePack-0.2.2.zip"
   sha1: "3b1dde4bb268aaf65385b6b9747a638903017932"
   required: false
 ```
 
-Restart and reconnect. Java players who accept and successfully load the pack see custom icons; those who decline an optional pack see vanilla symbols. If you modify the ZIP, recompute its SHA-1. Keep `required: false` unless you deliberately want to require the pack.
+Run `/marks reload` or restart the server. On Paper/Purpur, Java players who accept and successfully load the pack see custom icons; those who decline or fail to load an optional pack see vanilla symbols. If you modify the ZIP, recompute its SHA-1. Keep `required: false` unless you deliberately want to require the pack.
+
+**Since 0.2.3:** set `resource-pack.enabled: false` or run `/marks config set resource-pack.enabled false` to switch existing and new markers to vanilla symbols immediately. You can also use `/marks admin` or edit the file and run `/marks reload`. Setting it to `true` offers the configured pack to online players on Paper/Purpur again; Spigot and Bedrock always use vanilla glyphs. The plugin does not forcibly unload previously loaded packs; after reconnecting it no longer requests a disabled pack. URL, SHA-1 and `required` are preserved, and even `required: true` will not trigger requests while disabled.
 
 Pack metadata declares legacy formats 34 (1.21–1.21.1) through 64 (1.21.8), and new min/max formats 34–104, but actual loading on all those clients has not been verified. On other clients use vanilla symbols or a pack adapted to their version. Bedrock uses vanilla symbols instead of these Java glyphs.
 
@@ -238,14 +252,15 @@ Use the tool to ping; sneak + use to open channels. `/mark` and `/marks` also wo
 
 | Version | Changes |
 | --- | --- |
-| **0.2.2** | Universal Paper API 1.21 build, backward-compatible tracking check, updated resource-pack metadata for early 1.21.x |
+| **0.2.3** | Spigot support, configurable resource pack, per-player vanilla/custom icons, safe config schema 4 migration |
+| 0.2.2 | Universal Paper API 1.21 build, backward-compatible tracking check, updated resource-pack metadata for early 1.21.x |
 | 0.2.1 | Accurate block-face anchors, default precise radius 64 (up to 96), no false air markers by default, improved distant projection |
 | 0.2.0 | Longer ranges, live admin GUI/config, adjustable lifetime/following/size, automatic scoreboard team channels |
 | 0.1.0 | Initial pings, private channels, optional custom icons, experimental Bedrock fallback |
 
 ### Testing status
 
-24/24 unit tests passed for 0.2.2. The same JAR was exercised on Paper 1.21 build 130, Paper 1.21.8 build 60 and Purpur 1.21 build 2284. Protocol clients confirmed admin GUI and permissions, scoreboard team isolation and reassignment, accurate block-face coordinates (~50 blocks), projected distant markers (~100 blocks) with actual distance, the see-through flag, no marker on a raycast miss, invite-only channels, and forced Bedrock Action Bar mode. The 1.21 test client had an unrelated vanilla recipe-packet parsing warning, but the marker assertions passed. Actual Bedrock rendering, every resource-pack/client version, 26.x with 0.2.2, other forks, and large-server performance remain unverified.
+30/30 unit tests passed on the universal Maven build and on the Spigot API 1.21 compatibility profile. Core protocol tests of the 0.2.3 candidate passed on Paper 1.21/1.21.8, Purpur 1.21 and real BuildTools Spigot 1.21.1: precise targeting, projection, channel visibility/isolation, permissions, admin GUI, chat and forced Bedrock Action Bar. Pack-toggle tests passed on Paper 1.21.8, Purpur 1.21 and Spigot 1.21.1, including simulated acceptance/decline, existing-marker glyph updates, and no requests when disabled. The release build changes the version metadata; compiled class files and config are identical to the tested candidate. Real graphics clients, actual pack download, real Geyser/Bedrock, other individual versions/forks and large-server performance remain unverified.
 
 ## Feedback
 
